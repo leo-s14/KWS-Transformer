@@ -1,6 +1,7 @@
 /data2/
 .venv
 venv-kwt/
+venv/
 __pycache__/
 mya_model/
 models_data_v2_12_labels/

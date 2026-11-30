@@ -132,3 +132,17 @@ We thank the authors for sharing their code. Please consider citing them as well
 The source files in this repository are released under the [Apache 2.0](LICENSE.txt) license.
 
 Some source files are derived from the [KWS streaming repository](https://github.com/google-research/google-research/tree/master/kws_streaming) by Google Research. These are also released under the Apache 2.0 license, the text of which can be seen in the LICENSE file on their repository.
+
+## Export a trained model
+
+Run in this repository with the training environment active:
+
+```bash
+python scripts/export_float.py --run-dir PATH_TO_RUN \
+  --wav PATH_TO_WAV --output PATH_TO_NEW_FOLDER
+```
+
+Repeat `--wav` to include more examples. Use mono 16 kHz, 16-bit PCM audio.
+The script saves the original weights and software-embedded inputs as float data.
+It does not retrain or quantize. It supports the current two-encoder, 32-feature,
+four-head, mean-pooled model. The output folder must be new.
